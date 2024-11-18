@@ -11,13 +11,20 @@ The easiest way do do this is with GUI [Flatseal](https://flathub.org/apps/com.g
 ## CLI
 
 > [!WARNING]
-> This is only for advanced users who understand the structure of override files and who know how to manipulate strings and files on the Linux command line.
+> This is only for advanced users who understand how to use the Linux command line and how to manipulate strings with it.
+
+> [!NOTE]
+> The location of the overrides file is: `${HOME}/.local/share/flatpak/overrides/org.jellyfin.JellyfinServer`
+>
+> However, it is preferred to manage the file programmatically with 
+> [flatpak override](https://docs.flatpak.org/en/latest/flatpak-command-reference.html#flatpak-override).
 
 You can do this also from the command line by adding lines to the respective Flatpak overrides file.
 
-Here is an example heredoc that adds a comment:
+Here is an example:
 ```bash
-cat >> "${HOME}/.local/share/flatpak/overrides/org.jellyfin.JellyfinServer" << EOF 
-# Example content
-EOF
+flatpak override --user --filesystem="~/my custom folder read-only folder:ro" org.jellyfin.JellyfinServer
 ```
+
+Remove `:ro` if you want to give full access for example for tag editing of media files within Jellyfin.
+Usually, read-only a access is sufficient.

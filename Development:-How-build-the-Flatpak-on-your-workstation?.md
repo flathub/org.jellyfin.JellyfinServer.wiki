@@ -37,6 +37,11 @@ Error message:
 You will get this error message when you reference screenshots in the manifest file which are not yet on the master branch.
 Upload the new screenshots first and get them merged, then create a PR that includes the screenshots in the manifest.
 
+## Branding & Icon
+
+* Icon source: https://github.com/jellyfin/jellyfin-ux/blob/master/branding/android/release/app_icon_foreground.svg
+* Used template: https://docs.flathub.org/docs/for-app-authors/metainfo-guidelines/quality-guidelines/
+
 ## Build Instructions for v10.9
 
 > [!WARNING]

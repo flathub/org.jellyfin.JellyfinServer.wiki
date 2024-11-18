@@ -1,0 +1,46 @@
+= Packaging comparison
+:hide-uri-scheme:
+// Enable keyboard macros
+:experimental:
+:toc:
+:toclevels: 4
+:icons: font
+:note-caption: ℹ️
+:tip-caption: 💡
+:warning-caption: ⚠️
+:caution-caption: 🔥
+:important-caption: ❗
+
+WARNING: This is a draft.
+
+|===
+| Deb/Native packaging | Flatpak | Docker | Kubernetes
+
+|
+| not available immutable systems
+| n/a
+| n/a
+
+| runs as `jellyfin` user
+| runs as the same user who installs the Flatpak
+|
+|
+
+| some older components and dependencies, dependent on Debian stable
+| newer components and dependencies, dependent on free desktop runtimes
+|
+|
+
+| integrated into apt system, not all packages might be removed during uninstall 
+| independent and easy to remove, just uninstall
+|
+|
+
+| configure unattended upgrades
+| Gnome-Software integration, systemd timer
+| integrate something like watchtower? which is not recommended?
+| write an operator in go an package your application for every aspect of the app lifecycle (sounds like the totally right thing to do, but how many end users will arrive at this level of mastery?)
+
+|===
+
+While it might be easier to install and run, it is not intended to be just a beginner friendly toy you want to move off after a few months. However, I have not heard of large scale, large user base, fault tolerant Flatpak deployments. For simple home usage it should be sufficient.

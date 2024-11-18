@@ -36,3 +36,35 @@ Error message:
 
 You will get this error message when you reference screenshots in the manifest file which are not yet on the master branch.
 Upload the new screenshots first and get them merged, then create a PR that includes the screenshots in the manifest.
+
+## Build Instructions from the initial README.md file
+
+Generate sources cache with GitHub Actions
+
+https://github.com/istori1/jellyfin-flatpak-cache-sources
+
+### Generate cache localy (10.8)
+
+#### Clone flatpak tools
+
+`git clone --depth 1 https://github.com/flatpak/flatpak-builder-tools.git`
+
+#### Generate cache for NuGet
+
+`git clone --depth 1 -b v10.8.10 https://github.com/jellyfin/jellyfin.git`
+
+`./flatpak-builder-tools/dotnet/flatpak-dotnet-generator.py --runtime=linux-x64 nuget-generated-sources-x64.json jellyfin/Jellyfin.Server/Jellyfin.Server.csproj`
+
+`./flatpak-builder-tools/dotnet/flatpak-dotnet-generator.py --runtime=linux-arm64 nuget-generated-sources-arm64.json jellyfin/Jellyfin.Server/Jellyfin.Server.csproj`
+
+#### Generate cache for npm
+
+`git clone --depth 1 -b v10.8.10 https://github.com/jellyfin/jellyfin-web.git`
+
+`pip install ./flatpak-builder-tools/node`
+
+`.local/bin/flatpak-node-generator -o npm-generated-sources.json npm jellyfin-web/package-lock.json`
+
+#### Remove source clones
+
+`rm -rf {jellyfin,jellyfin-web,flatpak-builder-tools}`

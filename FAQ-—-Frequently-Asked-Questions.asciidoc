@@ -54,6 +54,30 @@ You can setup and use Jellyfin easily with multiple users, but data will be stor
 Accessing and sharing media from different user accounts can be configured by modifying POSIX access-control lists, but it is not recommended and beyond the scope of this article.
 ====
 
+== How to backup application data
+
+Make a backup of your configuration data before you install a new version of
+Jellyfin. A simple copy command could already save you a lot of trouble:
+
+```bash
+cp -a \
+  "${HOME}/.var/app/org.jellyfin.JellyfinServer/" \
+  "${HOME}/.var/app/org.jellyfin.JellyfinServer_bak_$(date -I)"
+```
+
+* The overrides file is not relevant for release upgrades but may be for restoring data or moving to a different computer. (See section above for the overrides file.)
+* You need to also backup your media for a full backup. This is the *most important* part for you as a user, but not relevant for release upgrades when you stick with read-only permissions of folders for Jellyfin.
+
+== Restore and Migration
+
+TIP: This needs to be extended.
+
+* At first you want to restore your media data. As stated in the backup section above, this is the *most important* thing for you as a user.
+* Then you want to install the Jellyfin Flatpak, and eventually restore any modifications made to the default configuration, the overrides file.
+* Then you want to restore the `"${HOME}/.var/app/org.jellyfin.JellyfinServer/"` folder. This holds your actual application configuration data, but ideally, to be not dependent on one specific platform, you should have a document that describes how you configured your media libraries and application settings, and also why.
+
+Some people have written unofficial scripts in the past which seem to be no longer maintained. You can find more information in the official documentation. Most of the application configuration should be identical, just the locations are different.
+
 == Platform Support
 
 === Raspberry Pi 4 GPU

@@ -65,6 +65,16 @@ cp -a \
   "${HOME}/.var/app/org.jellyfin.JellyfinServer_bak_$(date -I)"
 ```
 
+[TIP]
+====
+A helper script has been integrated to have this command always at hand.
+It will not execute the code by itself, because of sandboxing, you need to cut and paste it.
+
+`flatpak run org.jellyfin.JellyfinServer backup`
+
+So it's just the way the you run it from the command line with the extra parameter `backup`.
+====
+
 * The overrides file is not relevant for release upgrades but may be for restoring data or moving to a different computer. (See section above for the overrides file.)
 * You need to also backup your media for a full backup. This is the *most important* part for you as a user, but not relevant for release upgrades when you stick with read-only permissions of folders for Jellyfin.
 

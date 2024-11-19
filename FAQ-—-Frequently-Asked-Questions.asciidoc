@@ -54,7 +54,7 @@ You can setup and use Jellyfin easily with multiple users, but data will be stor
 Accessing and sharing media from different user accounts can be configured by modifying POSIX access-control lists, but it is not recommended and beyond the scope of this article.
 ====
 
-== How to backup application data
+=== How to backup application data
 
 Make a backup of your configuration data before you install a new version of
 Jellyfin. A simple copy command could already save you a lot of trouble:
@@ -78,7 +78,7 @@ So it's just the way the you run it from the command line with the extra paramet
 * The overrides file is not relevant for release upgrades but may be for restoring data or moving to a different computer. (See section above for the overrides file.)
 * You need to also backup your media for a full backup. This is the *most important* part for you as a user, but not relevant for release upgrades when you stick with read-only permissions of folders for Jellyfin.
 
-== Restore and Migration
+=== Restore and Migration
 
 TIP: This needs to be extended.
 
@@ -104,6 +104,11 @@ flatpak override --user --device=all org.jellyfin.JellyfinServer
 ----
 flatpak install flathub org.jellyfin.JellyfinServer.Plugin.IntelComputeRuntime
 ----
+
+== How do I keep the app updated?
+
+* *Gnome-Software* -> Preferences -> Software Updates -> Automatic. That's it.
+* On headless systems and servers: Configure a Systemd service and timer to update all or specific Flatpaks. Using Systemd instead of Cron gives you easy access to logs (Systemd-Journal).
 
 == About Flatpak packaging
 

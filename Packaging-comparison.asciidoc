@@ -14,28 +14,39 @@
 WARNING: This is a draft.
 
 |===
-| Deb/Native packaging | Flatpak | Docker | Kubernetes
+| | Deb/Native packaging | Flatpak | Docker | Kubernetes
 
-|
-| not available immutable systems
-| n/a
-| n/a
+| Availability
+| Limited, not available on immutable systems
+| https://flathub.org/setup[Most common Linux Distributions]
+| n/a, requires Docker/Podman
+| n/a, required Kubernetes
 
-| runs as `jellyfin` user
-| runs as the same user who installs the Flatpak
+| Package Configuration
+| CLI
+| GUI (https://flathub.org/apps/com.github.tchx84.Flatseal[Flatseal]), CLI
+| Mostly CLI
+| Mostly CLI
+
+| User and Permissions
+| Runs as `jellyfin` user, configured during installation
+| Runs as the same user who installs the Flatpak
 |
 |
 
+| Components and Dependencies
 | some older components and dependencies, dependent on Debian stable
 | newer components and dependencies, dependent on free desktop runtimes
-|
-|
+| Depends on the images used
+| Depends on the images used
 
+| Uninstallation
 | integrated into apt system, not all packages might be removed during uninstall 
 | independent and easy to remove, just uninstall
 |
 |
 
+| Automatic Updates
 | configure unattended upgrades
 | Gnome-Software integration, systemd timer
 | integrate something like watchtower? which is not recommended?

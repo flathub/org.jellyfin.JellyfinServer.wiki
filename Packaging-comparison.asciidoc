@@ -13,7 +13,7 @@
 
 WARNING: This is a draft.
 
-NOTE: AppImage also exists, but is out of scope for this comparison since such a a package does not exist yet.
+NOTE: AppImage also exists, but is out of scope for this comparison since such a package does not exist yet.
 
 |===
 | | Native packaging (.deb) | Flatpak | Docker | Kubernetes
@@ -50,9 +50,15 @@ NOTE: AppImage also exists, but is out of scope for this comparison since such a
 
 | Automatic Updates
 | configure unattended upgrades
-| Gnome-Software integration, systemd timer
+| Gnome-Software, Systemd Timer, see link:../FAQ-%E2%80%94-Frequently-Asked-Questions#how-do-i-keep-the-app-updated[here]
 | integrate something like watchtower? which is not recommended?
 | write an operator in go an package your application for every aspect of the app lifecycle (sounds like the totally right thing to do, but how many end users will arrive at this level of mastery?)
+
+| Setting up HTTPS
+| https://jellyfin.org/docs/general/networking/letsencrypt[Many], https://jellyfin.org/docs/general/networking/nginx/[options], https://jellyfin.org/docs/general/networking/caddy/[available]
+| https://github.com/flathub/org.jellyfin.JellyfinServer/wiki/Integrate-HTTPS-Certificates-from-Tailscale[Tailscale] can be integrated easily, others eventually too
+| Refer to Docker Compose solutions in the official documentation
+| Easy peasy when you figured out the everything that came before
 
 |===
 

@@ -13,8 +13,10 @@
 
 WARNING: This is a draft.
 
+NOTE: AppImage also exists, but is out of scope for this comparison since such a a package does not exist yet.
+
 |===
-| | Deb/Native packaging | Flatpak | Docker | Kubernetes
+| | Native packaging (.deb) | Flatpak | Docker | Kubernetes
 
 | Availability
 | Limited, not available on immutable systems

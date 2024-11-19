@@ -49,12 +49,16 @@ Upload the new screenshots first and get them merged, then create a PR that incl
 
 ```bash
 # Clone the repository.
+# Alternative: git submodule update --init --recursive
 git clone --recurse-submodules https://github.com/flathub/org.jellyfin.JellyfinServer
 cd "org.jellyfin.JellyfinServer"
 
 # Clone Jellyfin sources.
-git clone --depth 1 -b v10.9.10 https://github.com/jellyfin/jellyfin.git
-git clone --depth 1 -b v10.9.10 https://github.com/jellyfin/jellyfin-web.git
+tag_jellyfin="$(curl -s https://api.github.com/repos/jellyfin/jellyfin/tags | jq -r .[0].name)"
+tag_jellyfin_web="$(curl -s https://api.github.com/repos/jellyfin/jellyfin-web/tags | jq -r .[0].name)"
+[[ "${tag_jellyfin}" != "${tag_jellyfin_web}" ]] && echo "Warning version numbers don't match (${tag_jellyfin} vs ${tag_jellyfin_web})"
+git clone --depth 1 -b "${tag_jellyfin}" https://github.com/jellyfin/jellyfin.git
+git clone --depth 1 -b "${tag_jellyfin_web}" https://github.com/jellyfin/jellyfin-web.git
 
 # Fetch builder tools.
 git clone --depth 1 https://github.com/flatpak/flatpak-builder-tools.git

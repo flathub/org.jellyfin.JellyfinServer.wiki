@@ -25,6 +25,47 @@ make
     * Run `make lint` to check for linting issues
     * Run `make check-meta` to check for meta info compliance issues
 
+## Components and dependencies
+
+- Total count: 30 (excluding fftw3f)
+- Manual updates:  x264, zvbi
+- Special version patterns: clinfo
+- Vulkan SDK: 1.3.296.0 (spirv-tools, spirv-headers, glslang, vulkan-tools, vulkan-headers, volk)
+
+List:
+
+- shared-modules/linux-audio/fftw3f.json
+- https://github.com/OCL-dev/ocl-icd.git
+  - https://github.com/KhronosGroup/OpenCL-Headers.git
+- https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/intel-mediasdk/22.5.4-1ubuntu1/intel-mediasdk_22.5.4.orig.tar.gz
+- https://github.com/intel/libvpl.git
+- https://github.com/intel/vpl-gpu-rt.git
+- https://github.com/acoustid/chromaprint.git
+- https://github.com/OpenMPT/openmpt.git
+- https://github.com/libass/libass.git
+- https://code.videolan.org/videolan/libbluray.git
+- https://github.com/google/shaderc.git
+- https://github.com/KhronosGroup/SPIRV-Tools.git
+- https://github.com/KhronosGroup/SPIRV-Headers.git
+- https://github.com/KhronosGroup/glslang.git
+- https://github.com/haasn/libplacebo.git
+- https://github.com/KhronosGroup/Vulkan-Loader.git
+- https://github.com/numactl/numactl.git
+- https://code.videolan.org/videolan/x264.git
+- https://bitbucket.org/multicoreware/x265_git.git
+- https://github.com/sekrit-twc/zimg.git
+- https://github.com/zapping-vbi/zvbi.git
+- https://github.com/FFmpeg/nv-codec-headers.git
+- https://github.com/GPUOpen-LibrariesAndSDKs/AMF/archive/refs/tags/v1.4.35.tar.gz
+- https://gitlab.com/AOMediaCodec/SVT-AV1.git
+- https://github.com/Oblomov/clinfo.git
+- https://salsa.debian.org/xorg-team/vulkan/vulkan-tools.git
+  - https://salsa.debian.org/xorg-team/vulkan/vulkan-loader.git
+  - https://salsa.debian.org/xorg-team/vulkan/vulkan-volk.git
+- https://github.com/jellyfin/jellyfin-ffmpeg.git
+- https://github.com/jellyfin/jellyfin-web.git
+- https://github.com/jellyfin/jellyfin.git                                          
+
 ## Known issues
 
 ### Error: Catalogue file has no screenshots

@@ -41,7 +41,7 @@ xdg-open "${HOME}/.var/app/org.jellyfin.JellyfinServer"
 // TODO: extend, explain, eventually screenshot
 You can also see individual paths and their purpose in the dashboard.
 
-Additionally there might be a Flatpak overrides file:
+.Additionally there might be a Flatpak overrides file:
 [source,bash]
 ----
 "${HOME}/.local/share/flatpak/overrides/org.jellyfin.JellyfinServer"
@@ -59,11 +59,12 @@ Accessing and sharing media from different user accounts can be configured by mo
 Make a backup of your configuration data before you install a new version of
 Jellyfin. A simple copy command could already save you a lot of trouble:
 
-```bash
+[source,bash]
+----
 cp -a \
   "${HOME}/.var/app/org.jellyfin.JellyfinServer/" \
   "${HOME}/.var/app/org.jellyfin.JellyfinServer_bak_$(date -I)"
-```
+----
 
 [TIP]
 ====
@@ -105,10 +106,23 @@ flatpak override --user --device=all org.jellyfin.JellyfinServer
 flatpak install flathub org.jellyfin.JellyfinServer.Plugin.IntelComputeRuntime
 ----
 
-== How do I keep the app updated?
+== App management
+
+=== How do I keep the app updated?
 
 * *Gnome-Software* -> Preferences -> Software Updates -> Automatic. That's it.
-* On headless systems and servers: Configure a Systemd service and timer to update all or specific Flatpaks. Using Systemd instead of Cron gives you easy access to logs (Systemd-Journal).
+* On headless systems and servers: Configure a Systemd service and timer to update all or specific Flatpaks. Using Systemd instead of Cron gives you easy access to logs (Systemd-Journal). +
+  Example instructions have been included in a stub script which can be viewed with: `flatpak run org.jellyfin.JellyfinServer updater`. +
+  Source: https://github.com/flathub/org.jellyfin.JellyfinServer/blob/master/data/jf-updater.sh
+
+IMPORTANT: The app has to be restarted to complete an upgrade.
+
+=== How can I run the app automatically?
+
+* Use your desktop environments Autostart or Session Startup functionalty to add the app to be started automatically.
+* Use Systemd to create a service unit. +
+  Example instructions have been included in a stub script which can be viewed with: `flatpak run org.jellyfin.JellyfinServer service-setup`. +
+  Source: https://github.com/flathub/org.jellyfin.JellyfinServer/blob/lmaster/data/jf-service-setup.sh
 
 == About Flatpak packaging
 

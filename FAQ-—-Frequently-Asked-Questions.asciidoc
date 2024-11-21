@@ -108,36 +108,6 @@ flatpak install flathub org.jellyfin.JellyfinServer.Plugin.IntelComputeRuntime
 
 == App management
 
-=== How do I keep the app updated?
-
-* *Gnome-Software* -> Preferences -> Software Updates -> Automatic. That's it.
-* On headless systems and servers: Configure a Systemd service and timer to update all or specific Flatpaks. Using Systemd instead of Cron gives you easy access to logs (Systemd-Journal). +
-  Example instructions have been included in a stub script which can be viewed with: `flatpak run org.jellyfin.JellyfinServer updater`. +
-  Source: https://github.com/flathub/org.jellyfin.JellyfinServer/blob/master/data/jf-updater.sh
-
-IMPORTANT: The app has to be restarted to complete an upgrade.
-
-=== How can I run the app automatically?
-
-* Use your desktop environments Autostart or Session Startup functionalty to add the app to be started automatically.
-* Use Systemd to create a service unit. +
-  Example instructions have been included in a stub script which can be viewed with: `flatpak run org.jellyfin.JellyfinServer service-setup`. +
-  Source: https://github.com/flathub/org.jellyfin.JellyfinServer/blob/lmaster/data/jf-service-setup.sh
-
-== About Flatpak packaging
-
-=== Why Flatpak?
-
-* Universal packaging format for all traditional and image-based Linux distributions.
-* Robust sand-boxing and security features with minimal overhead and resource usage.
-* Easier to manage than Docker and Kubernetes deployments.
-
-=== Where should I file which types of issues?
-
-* Issues which can be identified as issues related to Flatpak packaging should be filed here.
-** Please **do use the issue tracker to request version updates**.
-* Issues related to `jellyfin`, `jellyfin-web`, `jellyfin-ffmpeg` and other components should be filed at the respective issue tracker.
-
 === How to launch the application?
 
 There are several ways to launch the application:
@@ -159,7 +129,7 @@ This is the CLI equivalent to launching from the desktop shortcut.
 * Launcher script from the command line:
 +
 ----
-flatpak run --command=org.jellyfin.JellyfinServer.sh org.jellyfin.JellyfinServer
+flatpak run --command=jellyfin.sh org.jellyfin.JellyfinServer
 ----
 +
 This is also the CLI equivalent to launching from the desktop shortcut.
@@ -171,3 +141,35 @@ flatpak run --command=org.jellyfin.JellyfinServer org.jellyfin.JellyfinServer
 ----
 +
 Using this launch option will bypass the behavior of the launcher script.
+
+=== How do I keep the app updated?
+
+* *Gnome-Software* -> Preferences -> Software Updates -> Automatic. That's it.
+* On headless systems and servers: Configure a Systemd service and timer to update all or specific Flatpaks. Using Systemd instead of Cron gives you easy access to logs (Systemd-Journal). +
+  Example instructions have been included in a stub script which can be viewed with: `flatpak run org.jellyfin.JellyfinServer updater`. +
+  Source: https://github.com/flathub/org.jellyfin.JellyfinServer/blob/master/data/jf-updater.sh
+
+IMPORTANT: The app has to be restarted to complete an upgrade.
+
+=== How can I run the app automatically?
+
+* Use your desktop environments Autostart or Session Startup functionalty to add the app to be started automatically.
+* Use Systemd to create a service unit. +
+  Example instructions have been included in a stub script which can be viewed with: `flatpak run org.jellyfin.JellyfinServer service-setup`. +
+  Source: https://github.com/flathub/org.jellyfin.JellyfinServer/blob/lmaster/data/jf-service-setup.sh
+
+NOTE: `journalctl --unit jellyfin.service`, or `journalctl --user-unit jellyfin.service` respectively, will only show basic service log messages. Use Dashboard -> Logs in the web interface to view the application logs.
+
+== About Flatpak packaging
+
+=== Why Flatpak?
+
+* Universal packaging format for all traditional and image-based Linux distributions.
+* Robust sand-boxing and security features with minimal overhead and resource usage.
+* Easier to manage than Docker and Kubernetes deployments.
+
+=== Where should I file which types of issues?
+
+* Issues which can be identified as issues related to Flatpak packaging should be filed here.
+** Please **do use the issue tracker to request version updates**.
+* Issues related to `jellyfin`, `jellyfin-web`, `jellyfin-ffmpeg` and other components should be filed at the respective issue tracker.

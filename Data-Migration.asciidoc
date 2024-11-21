@@ -1,0 +1,196 @@
+= Data Migration
+:hide-uri-scheme:
+// Enable keyboard macros
+:experimental:
+:toc:
+:toclevels: 4
+:icons: font
+:note-caption: ℹ️
+:tip-caption: 💡
+:warning-caption: ⚠️
+:caution-caption: 🔥
+:important-caption: ❗
+
+WARNING: This is a draft.
+
+== Flatpak to official Debian packages
+
+=== Comparing paths from the dashboard
+
+[source,diff]
+----
+--- Flatpak
++++ Debian
+@@ -1,10 +1,10 @@
+ Cache
+-/home/USER/.var/app/org.jellyfin.JellyfinServer/cache/jellyfin
++/var/cache/jellyfin
+ Logs
+-/home/USER/.var/app/org.jellyfin.JellyfinServer/data/jellyfin/log
++/var/log/jellyfin
+ Metadata
+-/home/USER/.var/app/org.jellyfin.JellyfinServer/data/jellyfin/metadata
++/var/lib/jellyfin/metadata
+ Transcodes
+-/home/USER/.var/app/org.jellyfin.JellyfinServer/cache/jellyfin/transcodes
++/var/cache/jellyfin/transcodes
+ Web
+-/app/bin/jellyfin-web
++/usr/share/jellyfin/web
+----
+
+=== Paths in `/etc/default/jellyfin`
+
+Source: https://github.com/jellyfin/jellyfin-packaging/blob/master/debian/conf/jellyfin[]
+
+[source,bash]
+----
+JELLYFIN_DATA_DIR="/var/lib/jellyfin"
+JELLYFIN_CONFIG_DIR="/etc/jellyfin"
+JELLYFIN_LOG_DIR="/var/log/jellyfin"
+JELLYFIN_CACHE_DIR="/var/cache/jellyfin"
+----
+
+.This relates to Flatpak in the following way:
+* `JELLYFIN_CONFIG_DIR` = `/home/USER/.var/app/org.jellyfin.JellyfinServer/config/jellyfin`
+* `JELLYFIN_DATA_DIR` = `/home/USER/.var/app/org.jellyfin.JellyfinServer/data`
+* `JELLYFIN_LOG_DIR` and `JELLYFIN_CACHE_DIR` are equivalent to the above, but not relevant for migration.
+
+[TIP]
+====
+It is recommended to make a copy of the default configuration on the new system and your backup, which you want to restore.
+You should compare the files in a diff viewer like https://meldmerge.org/[Meld] and only import the important settings to your new installation.
+====
+
+=== Jellyfin `JELLYFIN_CONFIG_DIR`
+
+.Here is a comparison of the folder contents on both installation types:
+[source,diff]
+----
+--- Flatpak
++++ Debian
+@@ -1,6 +1,6 @@
+-branding.xml
+ encoding.xml
+ logging.default.json
++logging.json
+ migrations.xml
+ network.xml
+ system.xml
+----
+
+=== Investigation of folder content
+
+[%header]
+|===
+| Path | Comment
+
+| `/home/USER/.var/app/org.jellyfin.JellyfinServer/data/jellyfin/data/device.txt`
+| Ideally you should use the newly generated device ID on a new system.
+At the time of writing the author does not know how changing this ID would affect other data.
+
+| `/home/USER/.var/app/org.jellyfin.JellyfinServer/data/jellyfin/data/jellyfin.db`
+| This seems to be the main application database. It is typically a few 100 KB in size.
+If your migration fails and you cannot identify an issue in the plain configuration files,
+then you need shut down the application to open this file with SQLite browser.
+
+| `/home/USER/.var/app/org.jellyfin.JellyfinServer/data/jellyfin/data/library.db`
+| Like much of the other library data, this file should be regenerated instead of introducing cruft to your new system.
+The file can be several 100 MB or even GB in size.
+
+| `/home/USER/.var/app/org.jellyfin.JellyfinServer/data/jellyfin/data/subtitles`
+| Don't migrate, regenerate.
+
+| `/home/USER/.var/app/org.jellyfin.JellyfinServer/data/jellyfin/data/ScheduledTasks`
+| Don't migrate, regenerate.
+These are basically task timestamps and will be regenerated.
+
+| `/home/USER/.var/app/org.jellyfin.JellyfinServer/data/jellyfin/data/keyframes`
+| Don't migrate, regenerate.
+
+| `/home/USER/.var/app/org.jellyfin.JellyfinServer/data/jellyfin/data/attachments`
+| Don't migrate, regenerate.
+ 
+| `/home/USER/.var/app/org.jellyfin.JellyfinServer/data/jellyfin/log`
+| You should not migrate this folder.
+It will be confusing to find log events which happened under completely different circumstances.
+
+| `/home/USER/.var/app/org.jellyfin.JellyfinServer/data/jellyfin/metadata`
+| Don't migrate, regenerate.
+This folder can grow to several GB. Migrating it would eventually introduce cruft into your new system.
+
+| `/home/USER/.var/app/org.jellyfin.JellyfinServer/data/jellyfin/root`
+| Library configuration files.
+|===
+
+== Migration from Windows to Debian Linux
+
+WARNING: This answer was generated with Claude to give a rough idea how to write a migration guide from Flatpak to official Debian packages and other packaging formats. *It is not a guide you should follow.*
+
+* https://jellyfin.org/docs/general/administration/migrate/ -> https://github.com/MMMZZZZ/Jellyfin-Migrator
+
+[quote]
+____
+How do I migrate my data of the Jellyfin server application from a Windows system to a Debian Linux system?
+
+---
+
+I'll help you migrate your Jellyfin data from Windows to Debian Linux. Here's a step-by-step process:
+
+1. First, locate your Jellyfin data directory on Windows. By default, it's usually in:
+```
+C:\ProgramData\Jellyfin\Server
+```
+
+2. On your Windows system, stop the Jellyfin service before copying any data.
+
+3. The key directories you'll need to copy are:
+- `config` - Contains your server configuration
+- `data` - Contains user settings, library information
+- `cache` - Contains image cache (optional to transfer)
+- `metadata` - Contains all downloaded metadata
+- `root` - Contains plugin data
+
+4. On your Debian system, install Jellyfin first. You can do this using:
+```bash
+curl https://repo.jellyfin.org/install-debian.sh | sudo bash
+sudo apt install jellyfin
+```
+
+5. Stop the Jellyfin service on Debian:
+```bash
+sudo systemctl stop jellyfin
+```
+
+6. The default Debian data directory is:
+```
+/var/lib/jellyfin
+```
+
+7. Transfer your data:
+- Back up the existing Debian config directory first:
+```bash
+sudo mv /var/lib/jellyfin /var/lib/jellyfin.backup
+```
+- Copy your Windows data to the Debian system
+- Ensure proper ownership:
+```bash
+sudo chown -R jellyfin:jellyfin /var/lib/jellyfin
+```
+
+8. Update paths in `/var/lib/jellyfin/config/system.xml`:
+- Change any Windows-style paths (C:\) to Linux-style paths (/mnt/...)
+- Update media library paths to match your new Linux mount points
+
+9. Start Jellyfin:
+```bash
+sudo systemctl start jellyfin
+```
+
+Additional tips:
+
+- Make sure your media files are also accessible from the new Linux system
+- Double-check file permissions (should be 755 for directories and 644 for files)
+- If you're using network shares, update the mount points in `/etc/fstab`
+- Consider using rsync for the data transfer if copying over network
+____

@@ -13,6 +13,13 @@
 
 WARNING: This is a draft.
 
+IMPORTANT: At the moment, this guide does not include instructions how to backup your media data. Which should be more important than everything else. *Following instructions below without to backing up your media will result in data loss!*
+
+== Links to the official documentation
+
+* https://jellyfin.org/docs/general/administration/backup-and-restore/
+* https://jellyfin.org/docs/general/administration/configuration/#data-directory
+
 == Flatpak to official Debian packages
 
 === Comparing paths from the dashboard

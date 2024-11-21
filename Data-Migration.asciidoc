@@ -15,6 +15,19 @@ WARNING: This is a draft.
 
 IMPORTANT: At the moment, this guide does not include instructions how to backup your media data. Which should be more important than everything else. *Following instructions below without to backing up your media will result in data loss!*
 
+[IMPORTANT]
+====
+.Never attempt to migrate different platforms and versions at the same time.
+* Acceptable example: Flatpak version A.B.C -> Debian version A.B.C
+* Bad example: Flatpak version A.B.C -> Debian version D.E.F
+====
+
+[TIP]
+====
+* Consider using media storage paths that you will never need to change when you intend to keep most metadata and when you want to avoid longer running scan and regeneration runs during migrations from one type of packaging to another.
+* You as an administrator of an instance should have a separate document that describes for you how you run your instance and where data is stored. This will make your life much easier.
+====
+
 == Links to the official documentation
 
 * https://jellyfin.org/docs/general/administration/backup-and-restore/

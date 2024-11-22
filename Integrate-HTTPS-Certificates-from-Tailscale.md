@@ -66,6 +66,8 @@ Replace `${HOME}/path_to_my_folder_with_certificate_files` in `SOURCE_DIR` with 
 ```bash
 SOURCE_DIR="${HOME}/path_to_my_folder_with_certificate_files"
 
+mkdir -pv "${HOME}/.local/share/systemd/user/jellyfin.service.d/"
+
 cat > "${HOME}/.local/share/systemd/user/jellyfin.service.d/tailscale.conf" << EOF
 [Service]
 ExecStartPre=/bin/cp -v ${SOURCE_DIR}/$(tailscale status -json | jq -r '.Self.DNSName[:-1]').key %h/.var/app/org.jellyfin.JellyfinServer/config/jellyfin/

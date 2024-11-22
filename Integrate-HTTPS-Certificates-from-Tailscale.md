@@ -58,3 +58,31 @@ There is an easy way to generate a trusted certificate without exposing your com
 > This solution has some limitations. Devices that don't run Tailscale, appliances like Smart TVs, are not part of your Tailscale network unless you put in some extra work. Such devices have to use the IP of any other (local) DNS name you have set up and you will still receive warnings on these clients because the domain name in the certificate does not match with the domain name in the URL you use to access Jellyfin.
 >
 > I chose to go with this route, using Tailscale, for the most basic setup that the Flatpak version is intended cover. I had plans for generating long lived self-signed certificates, but I found that some clients (Apple) refuse to connect under such circumstances.
+
+## Additional configuration when running as a Systemd service
+
+Replace `${HOME}/path_to_my_folder_with_certificate_files` in `SOURCE_DIR` with the appropriate path for your setup and run the commands below.
+
+```bash
+SOURCE_DIR="${HOME}/path_to_my_folder_with_certificate_files"
+
+cat > "${HOME}/.local/share/systemd/user/jellyfin.service.d/tailscale.conf" << EOF
+[Service]
+ExecStartPre=/bin/cp -v ${SOURCE_DIR}/$(tailscale status -json | jq -r '.Self.DNSName[:-1]').key %h/.var/app/org.jellyfin.JellyfinServer/config/jellyfin/
+ExecStartPre=/bin/cp -v ${SOURCE_DIR}/$(tailscale status -json | jq -r '.Self.DNSName[:-1]').crt %h/.var/app/org.jellyfin.JellyfinServer/config/jellyfin/
+# Uses OpenSSL on the host.
+ExecStartPre=/usr/bin/openssl pkcs12 \\
+    -export -out %h/.var/app/org.jellyfin.JellyfinServer/config/jellyfin/ts-web-certificate.pfx \\
+    -inkey %h/.var/app/org.jellyfin.JellyfinServer/config/jellyfin/$(tailscale status -json | jq -r '.Self.DNSName[:-1]').key \\
+    -in %h/.var/app/org.jellyfin.JellyfinServer/config/jellyfin/$(tailscale status -json | jq -r '.Self.DNSName[:-1]').crt \\
+    -passout pass:
+EOF
+
+systemctl --user daemon-reload
+systemctl --user --no-pager restart jellyfin.service
+systemctl --user --no-pager status jellyfin.service
+```
+
+> [!NOTE]
+> - `%h` expands to your home directory like `${HOME}` in Bash.
+> - Ensure that certificate files are readable by the user. Current instructions for issuing a certificate with `tailscale` run the program as root and therefore create files owned by root.

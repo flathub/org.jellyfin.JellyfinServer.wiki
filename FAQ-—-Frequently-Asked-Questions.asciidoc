@@ -151,6 +151,12 @@ Using this launch option will bypass the behavior of the launcher script.
 
 IMPORTANT: The app has to be restarted to complete an upgrade.
 
+=== How often does the app get updated?
+
+There are over 30 components involved.
+Flathub bot runs every hour, so 
+https://github.com/flathub/org.jellyfin.JellyfinServer/pulls?page=1&q=is%3Apr+author%3Aflathubbot+is%3Amerged[multiple updates per day can happen].
+
 === How can I run the app automatically?
 
 * Use your desktop environments Autostart or Session Startup functionalty to add the app to be started automatically.

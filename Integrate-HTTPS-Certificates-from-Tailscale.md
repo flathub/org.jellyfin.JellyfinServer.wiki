@@ -72,9 +72,17 @@ cat > "${HOME}/.local/share/systemd/user/jellyfin.service.d/tailscale.conf" << E
 [Service]
 ExecStartPre=/bin/cp -v ${SOURCE_DIR}/$(tailscale status -json | jq -r '.Self.DNSName[:-1]').key %h/.var/app/org.jellyfin.JellyfinServer/config/jellyfin/
 ExecStartPre=/bin/cp -v ${SOURCE_DIR}/$(tailscale status -json | jq -r '.Self.DNSName[:-1]').crt %h/.var/app/org.jellyfin.JellyfinServer/config/jellyfin/
-# Uses OpenSSL on the host.
+# Use OpenSSL from Flatpak.
+#ExecStartPre=/usr/bin/flatpak run --command=openssl org.jellyfin.JellyfinServer pkcs12 \\
+#    -export \\
+#    -out /var/config/jellyfin/ts-web-certificate.pfx \\
+#    -inkey /var/config/jellyfin/$(tailscale status -json | jq -r '.Self.DNSName[:-1]').key \\
+#    -in /var/config/jellyfin/$(tailscale status -json | jq -r '.Self.DNSName[:-1]').crt \\
+#    -passout pass: 
+# Use OpenSSL on the host.
 ExecStartPre=/usr/bin/openssl pkcs12 \\
-    -export -out %h/.var/app/org.jellyfin.JellyfinServer/config/jellyfin/ts-web-certificate.pfx \\
+    -export \\
+    -out %h/.var/app/org.jellyfin.JellyfinServer/config/jellyfin/ts-web-certificate.pfx \\
     -inkey %h/.var/app/org.jellyfin.JellyfinServer/config/jellyfin/$(tailscale status -json | jq -r '.Self.DNSName[:-1]').key \\
     -in %h/.var/app/org.jellyfin.JellyfinServer/config/jellyfin/$(tailscale status -json | jq -r '.Self.DNSName[:-1]').crt \\
     -passout pass:

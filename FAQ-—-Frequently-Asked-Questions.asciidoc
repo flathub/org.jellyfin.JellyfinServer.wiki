@@ -137,7 +137,7 @@ This is also the CLI equivalent to launching from the desktop shortcut.
 * Jellyfin itself from the command line:
 +
 ----
-flatpak run --command=org.jellyfin.JellyfinServer org.jellyfin.JellyfinServer
+flatpak run --command=jellyfin org.jellyfin.JellyfinServer
 ----
 +
 Using this launch option will bypass the behavior of the launcher script.

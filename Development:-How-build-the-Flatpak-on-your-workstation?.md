@@ -78,6 +78,21 @@ Error message:
 You will get this error message when you reference screenshots in the manifest file which are not yet on the master branch.
 Upload the new screenshots first and get them merged, then create a PR that includes the screenshots in the manifest.
 
+### systemdlint
+
+```
+$ systemdlint data/systemd/*
+data/systemd/flatpak-update.service:1:error [Security.NoUser] - Neither User nor DynamicUser is set
+data/systemd/flatpak-update.timer:3:warning [ReferencedUnitNotFound] - The Unit 'flatpak-update.service' referenced was not found in filesystem
+data/systemd/flatpak-update-onactive.timer:3:warning [ReferencedUnitNotFound] - The Unit 'flatpak-update.service' referenced was not found in filesystem
+data/systemd/jellyfin.service:1:error [Security.NoUser] - Neither User nor DynamicUser is set 
+data/systemd/jellyfin.service:13:error [InvalidValue] - SuccessExitStatus=0 143
+```
+
+- `[Security.NoUser]` = https://github.com/priv-kweihmann/systemdlint/issues/64
+- `[ReferencedUnitNotFound]` = Because it is not installed on the system yet.
+- `[InvalidValue] - SuccessExitStatus=0 143` = https://github.com/priv-kweihmann/systemdlint/issues/74
+
 ## Branding & Icon
 
 * Icon source: https://github.com/jellyfin/jellyfin-ux/blob/master/branding/android/release/app_icon_foreground.svg

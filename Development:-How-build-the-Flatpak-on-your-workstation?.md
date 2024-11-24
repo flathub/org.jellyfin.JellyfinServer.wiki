@@ -8,7 +8,7 @@ make
 ```
 
 How is the Flatpak updated on GitHub?
-Please [refer to the FAQ](../FAQ-%E2%80%94-Frequently-Asked-Questions#how-is-the-flatpak-updated-on-github).
+Please [refer to the FAQ](../wiki/FAQ-%E2%80%94-Frequently-Asked-Questions#how-is-the-flatpak-updated-on-github).
 
 ## Detailed explanation
 

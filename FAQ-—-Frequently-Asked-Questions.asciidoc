@@ -157,6 +157,8 @@ There are over 30 components involved.
 Flathub bot runs every hour, so 
 https://github.com/flathub/org.jellyfin.JellyfinServer/pulls?page=1&q=is%3Apr+author%3Aflathubbot+is%3Amerged[multiple updates per day can happen].
 
+NOTE: 35 modules according to Flatpak External Data Checker.
+
 === How can I run the app automatically?
 
 * Use your desktop environments Autostart or Session Startup functionalty to add the app to be started automatically.
@@ -179,3 +181,18 @@ NOTE: `journalctl --unit jellyfin.service`, or `journalctl --user-unit jellyfin.
 * Issues which can be identified as issues related to Flatpak packaging should be filed here.
 ** Please **do use the issue tracker to request version updates**.
 * Issues related to `jellyfin`, `jellyfin-web`, `jellyfin-ffmpeg` and other components should be filed at the respective issue tracker.
+
+=== How is the Flatpak updated on GitHub?
+
+* Flathub bot runs every hour to check for new versions of source modules.
+* The GitHub Actions Workflow *Regenerate NuGet and Node Sources* needs to be run manually when a new Jellyfin release gets published to update the lock files for NuGet and Node.
++
+[NOTE]
+====
+These lock files may also be known as _requirements file_ (Python) or *cache*.
+Cache however, can be easily confused in the context of a pipeline like a GitHub Actions Workflow with the cache of downloaded data from a previous run, so lets avoid the word cache.
+====
+* Flathub Build service starts building a new production release if both of the above pass test builds and get merged.
+  Builds take about 30 to 45 minutes to build.
+  Builds are published after about 4 to 6 hours.
+* A workflow with `action-updater` runs regularly to keep GitHub Actions Workflows up to date. (TODO)

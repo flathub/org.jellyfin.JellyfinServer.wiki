@@ -1,6 +1,6 @@
 # Development: How build the Flatpak on your workstation?
 
-## Short
+## Short Summary
 
 Use the provided `Makefile`:
 ```bash

@@ -164,7 +164,7 @@ NOTE: 35 modules according to Flatpak External Data Checker.
 * Use your desktop environments Autostart or Session Startup functionalty to add the app to be started automatically.
 * Use Systemd to create a service unit. +
   Example instructions have been included in a stub script which can be viewed with: `flatpak run org.jellyfin.JellyfinServer service-setup`. +
-  Source: https://github.com/flathub/org.jellyfin.JellyfinServer/blob/lmaster/data/jf-service-setup.sh
+  Source: https://github.com/flathub/org.jellyfin.JellyfinServer/blob/master/data/jf-service-setup.sh
 
 NOTE: `journalctl --unit jellyfin.service`, or `journalctl --user-unit jellyfin.service` respectively, will only show basic service log messages. Use Dashboard -> Logs in the web interface to view the application logs.
 

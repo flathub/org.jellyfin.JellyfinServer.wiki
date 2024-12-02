@@ -67,7 +67,9 @@ List:
   - https://salsa.debian.org/xorg-team/vulkan/vulkan-volk.git
 - https://github.com/jellyfin/jellyfin-ffmpeg.git
 - https://github.com/jellyfin/jellyfin-web.git
-- https://github.com/jellyfin/jellyfin.git                                          
+- https://github.com/jellyfin/jellyfin.git
+
+NOTE: There is https://github.com/tsukumijima/libmali-rockchip.git from the packaging repository, but this repository requires downloading 1.3 GB to compile a 30 MB binary. The repository contains a lot of compiled libraries instead of source code. This violates Flatpak and Debian packaging guidelines. Therefore this repository will not be included in the manifest for now.
 
 ## Known issues
 

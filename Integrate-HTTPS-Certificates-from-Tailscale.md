@@ -1,5 +1,8 @@
 # Integrate HTTPS Certificates from Tailscale
 
+> [!WARNING]
+> Internal TLS/SSL support will be removed in an [upcoming release](https://jellyfin.org/posts/jellyfin-release-10.11.0#deprecation-of-internal-tlsssl-support).
+
 There is an easy way to generate a trusted certificate without exposing your computer or server on the Internet.
 
 1. First, you need to have [Tailscale installed](https://tailscale.com/download) and [configured for HTTPS certificates](https://tailscale.com/kb/1153/enabling-https). It's just a few clicks. Then generate a certificate if you haven't already:
